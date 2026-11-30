@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+
+    <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
+    <Title>Endpoint</Title>
+    <PackageId>GHIElectronics.Endpoint.Drivers.Everest.ES8311</PackageId>
+    <Description>The Everest Semiconductor ES8311 audio codec (DAC, ADC) driver for Endpoint. Based on Espressif esp_codec_dev (Apache-2.0).</Description>
+    <Copyright>Copyright GHI Electronics, LLC 2026</Copyright>
+    <PackageProjectUrl>https://ghielectronics.com/</PackageProjectUrl>
+    <PackageTags>Endpoint</PackageTags>
+    <AssemblyVersion>0.5.5</AssemblyVersion>
+    <FileVersion>0.5.5</FileVersion>
+    <Version>0.5.5-preview</Version>
+    <Authors>GHI Electronics, LLC</Authors>
+    <Owners>GHI Electronics, LLC</Owners>
+    <Company>GHI Electronics, LLC</Company>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\images\icon.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GHIElectronics.Endpoint.Core" Version="0.5.5-preview" />
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="call ..\..\dopacknuget.bat $(MSBuildProjectName)" />
+  </Target>
+
+</Project>
