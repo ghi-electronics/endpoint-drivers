@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>GHIElectronics.Endpoint.Drivers.Everest.ES7210</id>
-    <version>0.5.6-preview</version>
+    <version>0.5.7-preview</version>
     <title>Endpoint</title>
     <owners>GHI Electronics, LLC</owners>
     <authors>GHI Electronics, LLC</authors>
@@ -15,7 +15,7 @@
     <tags>Endpoint TinyCLROS GHI</tags>
     <dependencies>
       <group targetFramework="net11.0">
-        <dependency id="GHIElectronics.Endpoint.Core" version="0.5.6-preview" exclude="Build,Analyzers" />
+        <dependency id="GHIElectronics.Endpoint.Core" version="0.5.7-preview" exclude="Build,Analyzers" />
       </group>
     </dependencies>
   </metadata>

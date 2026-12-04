@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "GHIElectronics.Endpoint.Drivers.Everest.ES7210"
-version = "0.5.6"
+version = "0.5.7"
 description = "Everest Semiconductor ES7210 4-channel microphone ADC driver for Endpoint (I2C setup; audio over the SAI). Mirrors the .NET driver API."
 authors = [{ name = "GHI Electronics, LLC", email = "support@ghielectronics.com" }]
 license = "Apache-2.0"  # ported from Espressif esp_codec_dev (Apache-2.0)
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
-    "GHIElectronics.Endpoint.Core>=0.5.6,<0.6",
-    "GHIElectronics.Endpoint.Devices.I2c>=0.5.6,<0.6",
+    "GHIElectronics.Endpoint.Core>=0.5.7,<0.6",
+    "GHIElectronics.Endpoint.Devices.I2c>=0.5.7,<0.6",
 ]
 classifiers = ["Programming Language :: Python :: 3", "Operating System :: POSIX :: Linux"]
 

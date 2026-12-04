@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "GHIElectronics.Endpoint.Drivers.HDMI"
-version = "0.5.6"
+version = "0.5.7"
 description = "HDMI framebuffer (/dev/fb0) display driver for Endpoint (Raspberry Pi today). Mirrors the .NET driver API."
 authors = [{ name = "GHI Electronics, LLC", email = "support@ghielectronics.com" }]
 license = "MIT"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
-    "GHIElectronics.Endpoint.Core>=0.5.6,<0.6",
-    "GHIElectronics.Endpoint.Devices.Display>=0.5.6,<0.6",
+    "GHIElectronics.Endpoint.Core>=0.5.7,<0.6",
+    "GHIElectronics.Endpoint.Devices.Display>=0.5.7,<0.6",
 ]
 classifiers = ["Programming Language :: Python :: 3", "Operating System :: POSIX :: Linux"]
 

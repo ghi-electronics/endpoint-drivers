@@ -4,17 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "GHIElectronics.Endpoint.Drivers.Sitronix.ST7735"
-version = "0.5.6"
+version = "0.5.7"
 description = "Sitronix ST7735 128x160 SPI TFT display driver for Endpoint. Mirrors the .NET driver API."
 authors = [{ name = "GHI Electronics, LLC", email = "support@ghielectronics.com" }]
 license = "MIT"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
-    "GHIElectronics.Endpoint.Core>=0.5.6,<0.6",
-    "GHIElectronics.Endpoint.Devices.Display>=0.5.6,<0.6",
-    "GHIElectronics.Endpoint.Devices.Gpio>=0.5.6,<0.6",
-    "GHIElectronics.Endpoint.Devices.Spi>=0.5.6,<0.6",
+    "GHIElectronics.Endpoint.Core>=0.5.7,<0.6",
+    "GHIElectronics.Endpoint.Devices.Display>=0.5.7,<0.6",
+    "GHIElectronics.Endpoint.Devices.Gpio>=0.5.7,<0.6",
+    "GHIElectronics.Endpoint.Devices.Spi>=0.5.7,<0.6",
 ]
 classifiers = ["Programming Language :: Python :: 3", "Operating System :: POSIX :: Linux"]
 
