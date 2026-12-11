@@ -29,6 +29,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "HDMI", "HDMI", "{85D8C83D-F
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHIElectronics.Endpoint.Drivers.HDMI", "HDMI\GHIElectronics.Endpoint.Drivers.HDMI\GHIElectronics.Endpoint.Drivers.HDMI.csproj", "{D9BF2DF3-86E8-4F20-B1CA-BBA903B8E1AF}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Worldsemi", "Worldsemi", "{38170E05-ED88-3F81-A328-97074F319E10}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHIElectronics.Endpoint.Drivers.Worldsemi.WS2812", "Worldsemi\GHIElectronics.Endpoint.Drivers.Worldsemi.WS2812\GHIElectronics.Endpoint.Drivers.Worldsemi.WS2812.csproj", "{94412405-3348-4B87-8D15-D793990F9D61}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -159,6 +163,18 @@ Global
 		{D9BF2DF3-86E8-4F20-B1CA-BBA903B8E1AF}.Release|x64.Build.0 = Release|Any CPU
 		{D9BF2DF3-86E8-4F20-B1CA-BBA903B8E1AF}.Release|x86.ActiveCfg = Release|Any CPU
 		{D9BF2DF3-86E8-4F20-B1CA-BBA903B8E1AF}.Release|x86.Build.0 = Release|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Debug|x64.Build.0 = Debug|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Debug|x86.Build.0 = Debug|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Release|x64.ActiveCfg = Release|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Release|x64.Build.0 = Release|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Release|x86.ActiveCfg = Release|Any CPU
+		{94412405-3348-4B87-8D15-D793990F9D61}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -168,6 +184,7 @@ Global
 		{F5724F83-E1F2-4EEB-BAB7-C556CA8E000D} = {7E389080-83AA-E238-6B54-ADECBE34913F}
 		{0ABAF4E3-167D-4EA1-AF6C-94C5FC109C19} = {7E389080-83AA-E238-6B54-ADECBE34913F}
 		{D9BF2DF3-86E8-4F20-B1CA-BBA903B8E1AF} = {85D8C83D-F3C1-6726-0A6C-B8B544DF2603}
+		{94412405-3348-4B87-8D15-D793990F9D61} = {38170E05-ED88-3F81-A328-97074F319E10}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {251A7F8C-9FF6-422B-9532-A53493F17355}
