@@ -8,7 +8,7 @@
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
     <Title>Endpoint</Title>
     <PackageId>GHIElectronics.Endpoint.Drivers.HDMI</PackageId>
-    <Description>HDMI display driver for Endpoint. Writes to the Linux /dev/fb0 framebuffer so pixels appear on any HDMI-attached monitor. Works on any board that exposes an HDMI framebuffer (Raspberry Pi today; any future board tomorrow).</Description>
+    <Description>HDMI display driver for Endpoint. Draws on the monitor attached to the board's HDMI port, at the monitor's own resolution. Works on any board with HDMI, such as the Raspberry Pi Zero 2 W.</Description>
     <Copyright>Copyright GHI Electronics, LLC 2026</Copyright>
     <PackageProjectUrl>https://ghielectronics.com/</PackageProjectUrl>
     <PackageTags>Endpoint</PackageTags>

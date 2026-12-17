@@ -1,7 +1,6 @@
-"""HDMI framebuffer display: writes to /dev/fb0 and pixels appear on the
-attached HDMI monitor. Works on any board whose GPU firmware (or DRM/vc4
-driver) exposes an HDMI framebuffer at /dev/fb0: Raspberry Pi today. No pins,
-no bus, no board-specific knowledge. The same API as .NET's
+"""HDMI display: draws on the monitor attached to the board's HDMI port, at
+the monitor's own resolution. Works on any board with HDMI, such as the
+Raspberry Pi Zero 2 W. No pins, no bus, no board-specific knowledge. The same API as .NET's
 GHIElectronics.Endpoint.Drivers.HDMI.
 
 Subclass of GHIElectronics.Endpoint.Devices.Display's DisplayController, so
@@ -15,9 +14,7 @@ ST7735 / SSD1306 panels:
     display.Enable()
     display.Flush(pixels, PixelFormat.Format16bppRgb565)
 
-The framebuffer geometry (width, height, bpp, stride) is read from
-/sys/class/graphics/fb0 at Enable, so a changed config.txt (hdmi_mode,
-framebuffer_width/height) is picked up by the next Enable.
+Width and Height are the monitor's, read at Enable.
 """
 
 import os
@@ -56,7 +53,7 @@ def _read_size(name):
 
 
 class HdmiController(DisplayController):
-    """HDMI display via the Linux framebuffer at /dev/fb0."""
+    """The HDMI display: draws on the monitor attached to the board's HDMI port."""
 
     def __init__(self):
         self._fb = None
@@ -75,7 +72,7 @@ class HdmiController(DisplayController):
         return self._fb is not None
 
     def Enable(self):
-        """Opens /dev/fb0 and reads the live framebuffer geometry from /sys/class/graphics/fb0."""
+        """Turns the display on, with the monitor's resolution and pixel format."""
         if self._fb is not None:
             return
         self._width, self._height = _read_size("virtual_size")
@@ -84,7 +81,7 @@ class HdmiController(DisplayController):
         self._fb = os.open("/dev/fb0", os.O_WRONLY)
 
     def Disable(self):
-        """Closes /dev/fb0. The HDMI output keeps showing whatever was last written."""
+        """Turns the display off. The monitor keeps showing what was last drawn."""
         if self._fb is not None:
             os.close(self._fb)
             self._fb = None
@@ -109,7 +106,14 @@ class HdmiController(DisplayController):
             raise ArgumentException("Pixel buffer is smaller than the rectangle")
 
         bytes_per_pixel = self._bpp // 8
-        row = bytearray(width * bytes_per_pixel)
+        row_bytes = width * bytes_per_pixel
+        # The whole rectangle in one native call, then one write per row (or
+        # one write in all when the rows are back to back on the monitor too)
+        converted = bytearray(row_bytes * height)
+        _convert_row(pixels, converted, format_, self._bpp, width * height)
+        view = memoryview(converted)
+        if x == 0 and row_bytes == self._stride:
+            os.pwrite(self._fb, view, y * self._stride)
+            return
         for r in range(height):
-            _convert_row(pixels[r * source_stride:(r + 1) * source_stride], row, format_, self._bpp, width)
-            os.pwrite(self._fb, row, (y + r) * self._stride + x * bytes_per_pixel)
+            os.pwrite(self._fb, view[r * row_bytes:(r + 1) * row_bytes], (y + r) * self._stride + x * bytes_per_pixel)

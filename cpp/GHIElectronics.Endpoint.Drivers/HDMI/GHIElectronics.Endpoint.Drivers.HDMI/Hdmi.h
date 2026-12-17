@@ -48,7 +48,7 @@ public:
     int Height() const override { return height_; }
     bool IsEnabled() const override { return fd_ >= 0; }
 
-    // Opens /dev/fb0 and reads the live framebuffer geometry from /sys/class/graphics/fb0.
+    // Turns the display on, with the monitor's resolution and pixel format.
     void Enable() override {
         if (fd_ >= 0) return;
         ReadSize("virtual_size", width_, height_);
@@ -60,7 +60,7 @@ public:
         }
     }
 
-    // Closes /dev/fb0. The HDMI output keeps showing whatever was last written.
+    // Turns the display off. The monitor keeps showing what was last drawn.
     void Disable() override {
         if (fd_ >= 0) {
             ::close(fd_);

@@ -10,7 +10,7 @@
     <projectUrl>https://ghielectronics.com/</projectUrl>
     <licenseUrl>http://files.ghielectronics.com/downloads/TinyCLR/License.txt</licenseUrl>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
-    <description>HDMI display driver for Endpoint. Writes to the Linux /dev/fb0 framebuffer so pixels appear on any HDMI-attached monitor. Works on any board that exposes an HDMI framebuffer.</description>
+    <description>HDMI display driver for Endpoint. Draws on the monitor attached to the board's HDMI port, at the monitor's own resolution. Works on any board with HDMI, such as the Raspberry Pi Zero 2 W.</description>
     <copyright>Copyright GHI Electronics, LLC 2026</copyright>
     <tags>Endpoint TinyCLROS GHI</tags>
     <dependencies>

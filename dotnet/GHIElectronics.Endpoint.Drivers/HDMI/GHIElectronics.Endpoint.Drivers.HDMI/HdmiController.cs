@@ -27,7 +27,7 @@ using PixelFormat = System.Drawing.Imaging.PixelFormat;
 
 namespace GHIElectronics.Endpoint.Drivers.HDMI;
 
-/// <summary>HDMI display via the Linux framebuffer at /dev/fb0.</summary>
+/// <summary>The HDMI display: draws on the monitor attached to the board's HDMI port.</summary>
 public sealed class HdmiController : DisplayController
 {
     private FileStream? framebuffer;
@@ -37,7 +37,7 @@ public sealed class HdmiController : DisplayController
     public override int Height => this.height;
     public override bool IsEnabled => this.framebuffer != null;
 
-    /// <summary>Opens /dev/fb0 and reads the live framebuffer geometry from /sys/class/graphics/fb0.</summary>
+    /// <summary>Turns the display on, with the monitor's resolution and pixel format.</summary>
     public override void Enable()
     {
         if (this.framebuffer != null) return;
@@ -49,7 +49,7 @@ public sealed class HdmiController : DisplayController
         this.framebuffer = new FileStream("/dev/fb0", FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
     }
 
-    /// <summary>Closes /dev/fb0. The HDMI output keeps showing whatever was last written.</summary>
+    /// <summary>Turns the display off. The monitor keeps showing what was last drawn.</summary>
     public override void Disable()
     {
         this.framebuffer?.Dispose();
