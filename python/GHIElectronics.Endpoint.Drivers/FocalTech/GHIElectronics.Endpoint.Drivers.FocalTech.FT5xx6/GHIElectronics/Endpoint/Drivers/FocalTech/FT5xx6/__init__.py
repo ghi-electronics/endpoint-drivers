@@ -6,7 +6,8 @@ and passes it in; this file does no chip-specific pin math.
 
 Usage:
 
-    from GHIElectronics.Endpoint.Core import EPDomino24, I2cController
+    from GHIElectronics.Endpoint.Core import I2cController
+    from GHIElectronics.Endpoint.Pins import EPDomino24
     from GHIElectronics.Endpoint.Devices.Gpio import GpioController
     from GHIElectronics.Endpoint.Drivers.FocalTech.FT5xx6 import Ft5xx6Controller
 
